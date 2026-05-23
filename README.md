@@ -61,10 +61,10 @@ That's the experience. **One document, any agent, no re-explanation.**
 
 ## Install
 
-### From this marketplace
+This plugin is distributed via the [**aploe-tools marketplace**](https://github.com/aploe/claude-plugins) — a small catalog repo that lists this and future plugins.
 
 ```shell
-/plugin marketplace add aploe/claude-handoff-skill
+/plugin marketplace add aploe/claude-plugins
 /plugin install handoff@aploe-tools
 ```
 
