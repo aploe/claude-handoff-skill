@@ -1,8 +1,8 @@
-# Write Mode
+# Write Mode — Instructions
 
 **Goal:** Produce a self-instructing handoff doc + index row, so any future agent (same Claude Code, fresh Codex/Cursor/Gemini, or you yourself days later) can pick the work up cleanly.
 
-## Step-by-Step
+## Step-by-step
 
 ### 1. Resolve project root and target path
 
@@ -10,10 +10,10 @@
 git rev-parse --show-toplevel
 ```
 
-- If succeeds → `<root>/.handoffs/` is the target dir.
-- If fails (non-git or run from a non-git path) → CWD is the target. Emit a single-line warning to the user before writing: `"No git repo detected — handoff will be written to $(pwd)/.handoffs/. If this is not what you want, cd to the right directory and call /handoff:handoff again."`
+- If it succeeds → `<root>/.handoffs/` is the target dir.
+- If it fails (non-git or run from a non-git path) → CWD is the target. Emit a single-line warning before writing: `"No git repo detected — handoff will be written to $(pwd)/.handoffs/. If this is not what you want, cd to the right directory and call /handoff:write again."`
 
-Create `<target>/.handoffs/` if missing. If creating it inside a fresh git repo, also emit: `"Tip: if handoffs should not be tracked in git, add '.handoffs/' to .gitignore."` (emit once, never write to .gitignore automatically).
+Create `<target>/.handoffs/` if missing. If creating it inside a fresh git repo, also emit: `"Tip: if handoffs should not be tracked in git, add '.handoffs/' to .gitignore."` (emit once, never edit `.gitignore` automatically).
 
 ### 2. Determine depth (heuristic + override)
 
@@ -39,7 +39,7 @@ if user_override:                             depth = user_override   # last wor
 
 ### 3. Generate slug and filename
 
-Per `references/template.md` → "Slug Generation Rules". Filename: `YYYY-MM-DD-HHMM-<slug>.md` in local time.
+Per `references/template.md` → "Slug generation rules". Filename: `YYYY-MM-DD-HHMM-<slug>.md` in local time.
 
 ### 4. Read memory (read-only, optional)
 
@@ -57,7 +57,7 @@ Filter rules:
 - Only include quotes whose topic intersects the next step or the touched files.
 - Max 5 memory quotes per doc (max 2 at depth=minimal).
 - On conflict between in-session user statement and memory entry: in-session wins. Still cite the memory entry but mark it: `"Historical context, overridden in this session by: <session quote>."`
-- Never write back. The skill is strictly read-only against memory.
+- Never write back. This skill is strictly read-only against memory.
 
 ### 5. Assemble the doc
 
@@ -69,6 +69,7 @@ Order, top to bottom:
 4. **Sections** per `references/template.md` selected by depth (see inclusion table there).
 
 Section authoring rules:
+
 - **Section 1 (Mission):** present tense, no implementation noise.
 - **Section 2 (State):** every In-Progress bullet must say HOW FAR (e.g., "Auth refactor in `src/auth.ts:142` written, but tests not yet updated").
 - **Section 3 (Next Step):** EXACTLY ONE action. If you cannot compress to one, you misunderstand the state — re-derive. The next step must include file path, line if relevant, command if relevant.
@@ -101,7 +102,7 @@ Resolve the index path:
 - Use `$HANDOFF_INDEX_PATH` env var if set.
 - Otherwise default to `~/.claude/handoffs/INDEX.md`.
 
-Create the index file with the standard header (see `references/list.md` → init template) if it doesn't exist yet.
+Create the index file with the standard header if it doesn't exist yet (the init template lives in the `list` skill's SKILL.md — copy from there).
 
 Append a single row:
 ```
@@ -123,11 +124,11 @@ Next step (Section 3): <1 sentence>
 <Index sync status, only if interesting>
 
 To pick up:
-- Claude Code: /handoff:handoff resume <path>
+- Claude Code: /handoff:resume <path>
 - Other agent: paste the path and say "read this and continue".
 ```
 
-## Confirmation Gates
+## Confirmation gates
 
 Confirm with the user BEFORE writing only in these cases:
 - Depth was bumped to `exhaustive` (potentially huge doc — user should know).
@@ -135,8 +136,8 @@ Confirm with the user BEFORE writing only in these cases:
 
 In all other cases, write immediately and report. Friction-free for the common case.
 
-## Edge Cases
+## Edge cases
 
-- **Empty session** (no real work done): refuse with `"No substantial work detected in this session — handoff would be empty. To write one anyway: /handoff:handoff --force <mission>."` Honor `--force`.
+- **Empty session** (no real work done): refuse with `"No substantial work detected in this session — handoff would be empty. To write one anyway: /handoff:write --force <mission>."` Honor `--force`.
 - **Compaction happened mid-session:** the conversation may not contain full early context. Note this in Section 1: `"⚠️ Note: this session experienced a compaction. Earlier steps are only available as a summary."`
 - **User explicitly passes a secret in the last turn** (e.g., "the API key is sk-..."): redact in doc, but ALSO warn the user: `"Note: you shared a secret in this session. The doc is redacted, but check whether the secret should remain in your conversation history."`

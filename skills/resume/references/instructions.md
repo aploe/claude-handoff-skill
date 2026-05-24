@@ -1,40 +1,40 @@
-# Resume Mode (Claude Code only)
+# Resume Mode — Instructions
 
 **Goal:** Pick up a handoff doc and orchestrate the bootstrap 5-step protocol so the user can verify state and approve continuation in one round-trip.
 
-This mode is Claude-Code-specific. Other agents follow the bootstrap block in the doc itself (no skill needed).
-
-## Step-by-Step
+## Step-by-step
 
 ### 1. Resolve the doc path
 
-Args: `/handoff:handoff resume <path-or-slug-or-partial>`.
+Args: `/handoff:resume <path-or-slug-or-partial>`.
 
 Resolution priority:
 1. If the arg is an absolute path that exists → use directly.
 2. If the arg looks like a slug (`[a-z0-9-]+`) → search `<current-project>/.handoffs/*<slug>*.md`.
-3. If still not found → grep the central INDEX file (`$HANDOFF_INDEX_PATH` or `~/.claude/handoffs/INDEX.md`) for slug match, return absolute paths.
+3. If still not found → grep the central INDEX file (`$HANDOFF_INDEX_PATH` or `~/.claude/handoffs/INDEX.md`) for slug matches; return absolute paths.
 4. If multiple matches → list them and ask the user to pick (numbered).
-5. If no matches → report `"No handoff found for '<arg>'. Available: /handoff:handoff list"` and stop.
+5. If no matches → report `"No handoff found for '<arg>'. Available: /handoff:list"` and stop.
 
-If the arg is omitted entirely, auto-pick the **most recent open** handoff in the current project. Confirm with the user before proceeding: `"Most recent open handoff in this project: <slug> (from YYYY-MM-DD HH:MM). Resume? (y/n)"`.
+If the arg is omitted entirely, auto-pick the **most recent open** handoff in the current project. Confirm before proceeding: `"Most recent open handoff in this project: <slug> (from YYYY-MM-DD HH:MM). Resume? (y/n)"`.
 
 ### 2. Validate doc shape
 
 Read the doc. Check:
 
-- Starts with `<!-- HANDOFF-DOC v1 -->` marker. If missing or version > v1, warn: `"Unknown doc format (marker: '<found>'). Attempting to read anyway — content shown manually."`
-- Has all minimum sections (1–4 at least). If structurally broken, abort with `"Doc structure invalid: <missing sections>. Check manually: <path>."`
+- Starts with `<!-- HANDOFF-DOC v1 -->` marker. If missing or version > v1, warn: `"Unknown doc format (marker: '<found>'). Attempting to read anyway — content shown manually."` Don't abort.
+- Has at least the minimum sections (1–4). If structurally broken, abort with `"Doc structure invalid: <missing sections>. Check manually: <path>."`
+
+See `references/bootstrap.md` for the full set of validation rules.
 
 ### 3. Execute the bootstrap 5 steps
 
-Run the protocol from `references/bootstrap.md` literally:
+Run the protocol literally:
 
 1. **Read the full doc** (already done in step 2).
 2. **Verify the env snapshot** (Section 6):
    - If `Git Branch:` is set → run `git rev-parse --abbrev-ref HEAD`. Compare. On mismatch: collect, don't switch yet.
    - If `Working Directory:` is set → check `pwd`. On mismatch: collect.
-   - If `Running Processes:` listed → for each, try to verify (e.g., `pgrep -f "..."`, `lsof -i :<port>`). Collect missing ones.
+   - If `Running Processes:` listed → for each, try to verify (`pgrep -f "..."`, `lsof -i :<port>`). Collect missing ones.
    - If `Dirty Files:` count given → run `git status --short | wc -l`. Compare. Small differences are OK; flag only on large deltas.
 3. **Read referenced artifacts** (Section 8):
    - For each path that exists locally → Read it.
@@ -76,13 +76,13 @@ Should I begin with the next step? (yes/no/details)
 
 ### 5. Mark index status
 
-After the user confirms `yes` (not before — they might cancel), update the row in the INDEX file:
+After the user confirms `yes` (not before — they might cancel), update the row in the INDEX:
 - Change status `open` → `resumed`.
-- Append a timestamp marker to the row: `resumed @ YYYY-MM-DD HH:MM`.
+- Append a timestamp marker to the path cell: `resumed @ YYYY-MM-DD HH:MM`.
 
 If the row is not in the INDEX (e.g., the doc was created manually or the INDEX was deleted), don't error — just note in user output: `"Note: no INDEX entry found for this handoff."`
 
-## Discrepancy Handling
+## Discrepancy handling
 
 If env verification surfaces mismatches, group them by severity:
 
@@ -92,7 +92,7 @@ If env verification surfaces mismatches, group them by severity:
 
 Never silently auto-correct env mismatches. The user should always see them.
 
-## Edge Cases
+## Edge cases
 
 - **Doc references files that no longer exist:** flag in env-verification step, but don't abort. The receiver might be operating in a fresh branch where they're meant to recreate.
 - **Doc's "Original Agent" was not Claude Code:** still works — the bootstrap protocol is agent-agnostic. Just note: `"Original agent was <X>, I (Claude Code) am picking up."`

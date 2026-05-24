@@ -1,10 +1,10 @@
 # Doc Template (v1)
 
-Canonical structure for the body of a handoff doc (everything **after** the bootstrap block). Used by `write` mode to assemble docs and by `resume` mode to validate doc shape.
+Canonical structure for the body of a handoff doc (everything **after** the bootstrap block).
 
-Section headings stay in English regardless of user-conversation-language, because the bootstrap block references them by section number+English-name. Body content within sections follows the user's conversation language.
+Section headings stay in English regardless of user-conversation-language, because the bootstrap block references them by section number + English name. Body content within sections follows the user's conversation language.
 
-## Sections and Per-Depth Inclusion
+## Sections and per-depth inclusion
 
 | # | Section | minimal | rich | exhaustive |
 |---|---------|---------|------|------------|
@@ -19,7 +19,7 @@ Section headings stay in English regardless of user-conversation-language, becau
 | 9 | Open Questions (for user) | — | — | ✅ |
 | A | Appendix: Conversation Gist | — | — | ✅ |
 
-Always include all "mandatory at this depth" sections, even if a section ends up empty. An empty section with a one-line "(nothing in this session)" note is better than a missing section — it tells the receiver the topic was considered, not forgotten.
+Always include all sections mandatory at the chosen depth, even if a section ends up empty. An empty section with a one-line "(nothing in this session)" note is better than a missing section — it tells the receiver the topic was considered, not forgotten.
 
 ## Skeleton
 
@@ -95,18 +95,18 @@ Constraint: <what this means for the receiver — what they MUST/MUST NOT do>
 <Only at depth=exhaustive. 8–15 bullet points summarizing the most important turning points of the discussion. Goal: receiver understands HOW we got to the current state, not just WHAT the state is. Per bullet: 1 sentence + optional verbatim quote as anchor.>
 ```
 
-## Slug Generation Rules
+## Slug generation rules
 
-When the user provides `/handoff:handoff <free text>`, derive the slug from that text:
+When the user provides `/handoff:write <free text>`, derive the slug from that text:
 - Lowercase, kebab-case
 - Strip stopwords (the/and/or/with/for/of/to and equivalent in user's language: der/die/das/und/oder/mit/für/le/la/les/et/de/du/à, etc.)
 - Max 5 tokens, max 40 chars
 - Strip non-`[a-z0-9-]` chars after kebab-conversion
 - Examples: `"Fix for PDF export"` → `pdf-export-fix`; `"Skill rewrite handoff"` → `skill-rewrite-handoff`
 
-When `/handoff:handoff` runs without args, derive the slug from the conversation's apparent mission. If ambiguous, prefix with `session-` and append the last 4 of unix timestamp: `session-9512`.
+When `/handoff:write` runs without args, derive the slug from the conversation's apparent mission. If ambiguous, prefix with `session-` and append the last 4 of unix timestamp: `session-9512`.
 
-## Filename Format
+## Filename format
 
 `YYYY-MM-DD-HHMM-<slug>.md`
 
