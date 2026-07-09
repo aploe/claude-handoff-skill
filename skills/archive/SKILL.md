@@ -1,7 +1,7 @@
 ---
 name: archive
 description: Archive stale handoff documents into the project's archive subdir and update INDEX statuses. Reversible. Triggers on phrases like "archive handoffs", "clean up old handoffs", "tidy up handoffs", "archive resumed handoffs".
-argument-hint: "[--older-than=30d] [--status=resumed|open|all] [--project=current|all] [--dry-run]"
+argument-hint: "[--older-than=30d] [--status=done|resumed|open|all] [--project=current|all] [--dry-run]"
 ---
 
 # Handoff Archive
@@ -11,18 +11,18 @@ Move stale handoff docs into per-project `archive/` subdirs and update INDEX sta
 ## Args
 
 ```
-/handoff:archive [--older-than=30d] [--status=resumed|open|all] [--project=current|all] [--dry-run]
+/handoff:archive [--older-than=30d] [--status=done|resumed|open|all] [--project=current|all] [--dry-run]
 ```
 
-Defaults: `--older-than=30d`, `--status=resumed`, `--project=current`, `--dry-run=false`.
+Defaults: `--older-than=30d`, `--status=done,resumed`, `--project=current`, `--dry-run=false`. Multiple statuses comma-separated.
 
-The defaults match the most common housekeeping case: tidy up handoffs that have already been picked up and are over a month old. To archive open (un-resumed) handoffs, pass `--status=open` explicitly.
+The defaults match the most common housekeeping case: tidy up handoffs that have already been picked up or completed and are over a month old. To archive open (un-resumed) handoffs, pass `--status=open` explicitly.
 
 ## Steps
 
 ### 1. Resolve candidates
 
-Read the INDEX (`$HANDOFF_INDEX_PATH` or `~/.claude/handoffs/INDEX.md`) or scan the FS as fallback. Apply all three filters: `--older-than` (against the `Date` column), `--status`, `--project`.
+Read the INDEX (`$HANDOFF_INDEX_PATH` or `~/.claude/handoffs/INDEX.md`) or scan the FS as fallback. Apply all three filters: `--older-than` (against the `Date` column), `--status`, `--project`. Status matching compares ONLY the first token of the status cell — annotations like `resumed @ 2026-06-16 09:16` or `done @ ... (verified)` must never break parsing.
 
 `--older-than` formats: `Nd` (days), `Nw` (weeks), `Nm` (months, treated as 30d). Default `30d`.
 
@@ -49,7 +49,7 @@ Would archive (dry-run, no changes made):
 
 For each candidate:
 1. `mv <source> <target>` via the Bash tool (real `mv`, not Write+Delete — preserves mtime).
-2. Update the INDEX row: status → `archived`, append `archived @ YYYY-MM-DD HH:MM` to the path cell.
+2. Update the INDEX row: status cell → `archived @ YYYY-MM-DD HH:MM` (timestamp via `date '+%Y-%m-%d %H:%M'`), preserving prior status info as an annotation, e.g. `archived @ 2026-06-07 17:31 (done 2026-06-07)`. Also update the link in the path cell to the new `archive/` location.
 
 If `mv` fails for one file, continue with the rest, collect errors, report all at the end.
 
@@ -81,5 +81,5 @@ Not a separate sub-skill (rare operation). Documented in the report output: the 
 ## Universal rules (apply to this skill)
 
 - Paths absolute in output.
-- Timestamps local time, `YYYY-MM-DD HH:MM`.
+- Timestamps local time, `YYYY-MM-DD HH:MM` — obtain via `date '+%Y-%m-%d %H:%M'`, never estimate.
 - Output language follows user's conversation language.

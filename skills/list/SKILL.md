@@ -1,7 +1,7 @@
 ---
 name: list
 description: List available handoff documents from the central index, filtered by project and status. Read-only — no side effects. Triggers on phrases like "list handoffs", "show open handoffs", "what handoffs do I have", "browse handoffs", "any pending handoffs".
-argument-hint: "[--project=current|all|<name>] [--status=open|resumed|archived|all] [--limit=N]"
+argument-hint: "[--project=current|all|<name>] [--status=open|resumed|done|archived|all] [--limit=N]"
 ---
 
 # Handoff List
@@ -11,10 +11,10 @@ Show available handoff docs filtered by project and status. Read-only — no wri
 ## Args
 
 ```
-/handoff:list [--project=current|all|<name>] [--status=open|resumed|archived|all] [--limit=N]
+/handoff:list [--project=current|all|<name>] [--status=open|resumed|done|archived|all] [--limit=N]
 ```
 
-Defaults: `--project=current`, `--status=open`, `--limit=20`.
+Defaults: `--project=current`, `--status=open`, `--limit=20`. Multiple statuses comma-separated: `--status=open,resumed`.
 
 ## Steps
 
@@ -30,7 +30,7 @@ Prefer the INDEX for speed and richer metadata. Use the FS scan only when the IN
 ### 2. Filter
 
 - **By project:** match the `Project` column (INDEX) or the doc's containing project name (FS scan derives from the `.handoffs/` parent dir name).
-- **By status:** filter on the `Status` column. `all` skips this filter.
+- **By status:** filter on the `Status` column, comparing ONLY the first token of the cell (cells look like `done @ 2026-06-05 14:20 (verified on staging)` — annotations after the first token must never break parsing). `all` skips this filter.
 - **By age (implicit):** sort newest first.
 
 ### 3. Output
@@ -61,10 +61,13 @@ description: Central catalog of all /handoff documents across projects
 
 Central overview of handoff docs across all projects. Managed by the `handoff` plugin.
 
-**Status values:**
+**Status values:** `open` → `resumed` → `done` → `archived` (stages may be skipped).
 - `open` — newly written, not yet resumed.
-- `resumed` — picked up by `/handoff:resume` (with a resume-timestamp).
+- `resumed` — picked up by `/handoff:resume`.
+- `done` — mission completed and verified (with a 1-line verification note in parentheses).
 - `archived` — moved to the project's `archive/` subdir by `/handoff:archive`.
+
+Status cell format: `<status> [@ YYYY-MM-DD HH:MM] [(annotation)]` — tools/filters match only the first token.
 
 **Maintenance:**
 - Written/updated exclusively by the skills.
@@ -96,5 +99,5 @@ Append a single helpful tip after the table:
 ## Universal rules (apply to this skill)
 
 - Paths absolute in output.
-- Timestamps local time, `YYYY-MM-DD HH:MM`.
+- Timestamps local time, `YYYY-MM-DD HH:MM` — obtain via `date '+%Y-%m-%d %H:%M'`, never estimate.
 - Output language follows user's conversation language; column headers stay English (the INDEX file is English).

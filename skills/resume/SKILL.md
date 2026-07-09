@@ -20,6 +20,7 @@ Before any action, **read `references/instructions.md`**. It contains:
 - Status presentation format
 - Discrepancy handling (critical / warning / info)
 - INDEX update on confirmation
+- Completion marking (`done`) at end of session
 
 `references/bootstrap.md` is also available — used as a reference when validating an incoming doc's shape.
 

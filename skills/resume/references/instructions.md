@@ -10,7 +10,7 @@ Args: `/handoff:resume <path-or-slug-or-partial>`.
 
 Resolution priority:
 1. If the arg is an absolute path that exists → use directly.
-2. If the arg looks like a slug (`[a-z0-9-]+`) → search `<current-project>/.handoffs/*<slug>*.md`.
+2. If the arg looks like a slug (`[a-z0-9-]+`) → search `<current-project>/.handoffs/*<slug>*.md`, then `<current-project>/.handoffs/archive/*<slug>*.md`.
 3. If still not found → grep the central INDEX file (`$HANDOFF_INDEX_PATH` or `~/.claude/handoffs/INDEX.md`) for slug matches; return absolute paths.
 4. If multiple matches → list them and ask the user to pick (numbered).
 5. If no matches → report `"No handoff found for '<arg>'. Available: /handoff:list"` and stop.
@@ -77,10 +77,13 @@ Should I begin with the next step? (yes/no/details)
 ### 5. Mark index status
 
 After the user confirms `yes` (not before — they might cancel), update the row in the INDEX:
-- Change status `open` → `resumed`.
-- Append a timestamp marker to the path cell: `resumed @ YYYY-MM-DD HH:MM`.
+- Set the status cell to `resumed @ YYYY-MM-DD HH:MM` (timestamp via `date '+%Y-%m-%d %H:%M'`), preserving any existing annotation.
 
 If the row is not in the INDEX (e.g., the doc was created manually or the INDEX was deleted), don't error — just note in user output: `"Note: no INDEX entry found for this handoff."`
+
+### 6. Mark completion (end of session)
+
+When the mission described in the handoff is finished within the resumed session (next step executed, verified, nothing left open), offer to close it out: `"Handoff mission complete — set INDEX status to 'done'? (y/n)"`. On yes, set the status cell to `done @ YYYY-MM-DD HH:MM (<1-line verification note, e.g. 'impl + tests green'>)`. Never mark `done` without the user's confirmation, and only on verified completion — not on hope. Cleaning up `done` docs is `/handoff:archive`'s job, not resume's.
 
 ## Discrepancy handling
 

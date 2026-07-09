@@ -11,7 +11,7 @@ git rev-parse --show-toplevel
 ```
 
 - If it succeeds → `<root>/.handoffs/` is the target dir.
-- If it fails (non-git or run from a non-git path) → CWD is the target. Emit a single-line warning before writing: `"No git repo detected — handoff will be written to $(pwd)/.handoffs/. If this is not what you want, cd to the right directory and call /handoff:write again."`
+- If it fails (non-git or run from a non-git path) → CWD is the target. Emit a single-line warning before writing, with the literal absolute CWD substituted in: `"No git repo detected — handoff will be written to <absolute-cwd>/.handoffs/. If this is not what you want, cd to the right directory and call /handoff:write again."`
 
 Create `<target>/.handoffs/` if missing. If creating it inside a fresh git repo, also emit: `"Tip: if handoffs should not be tracked in git, add '.handoffs/' to .gitignore."` (emit once, never edit `.gitignore` automatically).
 
@@ -39,7 +39,7 @@ if user_override:                             depth = user_override   # last wor
 
 ### 3. Generate slug and filename
 
-Per `references/template.md` → "Slug generation rules". Filename: `YYYY-MM-DD-HHMM-<slug>.md` in local time.
+Per `references/template.md` → "Slug generation rules". Filename: `YYYY-MM-DD-HHMM-<slug>.md` in local time — get the timestamp via `date '+%Y-%m-%d-%H%M'`, never estimate it.
 
 ### 4. Read memory (read-only, optional)
 
@@ -108,6 +108,8 @@ Append a single row:
 ```
 | YYYY-MM-DD HH:MM | <project-name> | <slug> | open | [link](<absolute-path-to-doc>) |
 ```
+
+`<project-name>` = basename of the resolved project root (the directory containing `.handoffs/`), e.g. `/home/user/projects/my-app` → `my-app`.
 
 If the index write fails (path doesn't exist, no perms), don't silently swallow — emit a warning: `"⚠️ Doc written, but INDEX update failed: <error>. You'll need to add it manually."`
 

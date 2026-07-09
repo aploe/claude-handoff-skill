@@ -29,6 +29,8 @@ Always include all sections mandatory at the chosen depth, even if a section end
 > **Status:** open · **Created:** YYYY-MM-DD HH:MM · **Project:** <project-name>
 > **Original Agent:** <agent-name + model-id> · **Depth:** <minimal|rich|exhaustive>
 
+<!-- The status above is the state at creation time and is NOT kept up to date. Current status: INDEX.md (single source of truth). -->
+
 ## 1. Mission
 
 <1–3 sentences: WHAT and WHY. No implementation details. Present tense — describe the running mission.>
@@ -94,6 +96,8 @@ Constraint: <what this means for the receiver — what they MUST/MUST NOT do>
 
 <Only at depth=exhaustive. 8–15 bullet points summarizing the most important turning points of the discussion. Goal: receiver understands HOW we got to the current state, not just WHAT the state is. Per bullet: 1 sentence + optional verbatim quote as anchor.>
 ```
+
+Note: the HTML comment after the metadata lines IS part of the written doc — write it verbatim. It stops receivers from trusting a stale in-doc status (the INDEX is the single source of truth for current status).
 
 ## Slug generation rules
 
