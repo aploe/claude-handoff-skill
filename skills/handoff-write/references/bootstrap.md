@@ -26,7 +26,7 @@ The **agent-agnostic resume protocol** that every handoff doc carries at the top
 >    in Section 4 — the previous agent did not add them for decoration.
 >
 > **If you are Claude Code with the `handoff` plugin:** Run
-> `/handoff:resume <path-to-this-doc>` — the skill orchestrates steps 1–4
+> `/handoff-resume <path-to-this-doc>` — the skill orchestrates steps 1–4
 > automatically and marks the index status.
 >
 > **If you are a different agent** (Codex, Cursor, Gemini, GPT, …): You have
@@ -42,7 +42,7 @@ The **agent-agnostic resume protocol** that every handoff doc carries at the top
 - **First line ("You are reading…")** forces the receiver to recognize the doc as an instruction, not passive reading material. Without this, agents have been observed to summarize the doc back to the user instead of acting on it.
 - **Numbered MUST-steps with imperative verbs** map cleanly onto how LLMs build internal task lists.
 - **Step 4 (confirm before action)** is the single most important line. It defeats the common "let me get started for you" failure mode where a fresh agent jumps to implementation and breaks something.
-- **The two "If you are…" paragraphs at the end** are the agent-agnostic seam. The skill-aware path (`/handoff:resume`) optimizes the experience for Claude Code without leaving other agents stranded.
+- **The two "If you are…" paragraphs at the end** are the agent-agnostic seam. The skill-aware path (`/handoff-resume`) optimizes the experience for Claude Code without leaving other agents stranded.
 
 ## Do NOT modify per-doc
 

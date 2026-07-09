@@ -1,5 +1,5 @@
 ---
-name: resume
+name: handoff-resume
 description: Resume work from a previously-written handoff document. Triggers on phrases like "resume from handoff", "pick up where we left off", "load that handoff", "continue the handoff", or when the user pastes a path that looks like a handoff doc.
 argument-hint: "<path-or-slug-or-partial>"
 ---
@@ -35,6 +35,6 @@ Before any action, **read `references/instructions.md`**. It contains:
 
 ## Related sub-skills
 
-- `/handoff:write` to create a new handoff.
-- `/handoff:list` to find available handoffs if the arg is ambiguous.
-- `/handoff:archive` to clean up stale ones after resume.
+- `/handoff-write` to create a new handoff.
+- `/handoff-list` to find available handoffs if the arg is ambiguous.
+- `/handoff-archive` to clean up stale ones after resume.

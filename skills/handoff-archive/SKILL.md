@@ -1,5 +1,5 @@
 ---
-name: archive
+name: handoff-archive
 description: Archive stale handoff documents into the project's archive subdir and update INDEX statuses. Reversible. Triggers on phrases like "archive handoffs", "clean up old handoffs", "tidy up handoffs", "archive resumed handoffs".
 argument-hint: "[--older-than=30d] [--status=done|resumed|open|all] [--project=current|all] [--dry-run]"
 ---
@@ -11,7 +11,7 @@ Move stale handoff docs into per-project `archive/` subdirs and update INDEX sta
 ## Args
 
 ```
-/handoff:archive [--older-than=30d] [--status=done|resumed|open|all] [--project=current|all] [--dry-run]
+/handoff-archive [--older-than=30d] [--status=done|resumed|open|all] [--project=current|all] [--dry-run]
 ```
 
 Defaults: `--older-than=30d`, `--status=done,resumed`, `--project=current`, `--dry-run=false`. Multiple statuses comma-separated.

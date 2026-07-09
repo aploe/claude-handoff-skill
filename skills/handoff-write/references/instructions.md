@@ -11,7 +11,7 @@ git rev-parse --show-toplevel
 ```
 
 - If it succeeds → `<root>/.handoffs/` is the target dir.
-- If it fails (non-git or run from a non-git path) → CWD is the target. Emit a single-line warning before writing, with the literal absolute CWD substituted in: `"No git repo detected — handoff will be written to <absolute-cwd>/.handoffs/. If this is not what you want, cd to the right directory and call /handoff:write again."`
+- If it fails (non-git or run from a non-git path) → CWD is the target. Emit a single-line warning before writing, with the literal absolute CWD substituted in: `"No git repo detected — handoff will be written to <absolute-cwd>/.handoffs/. If this is not what you want, cd to the right directory and call /handoff-write again."`
 
 Create `<target>/.handoffs/` if missing. If creating it inside a fresh git repo, also emit: `"Tip: if handoffs should not be tracked in git, add '.handoffs/' to .gitignore."` (emit once, never edit `.gitignore` automatically).
 
@@ -126,7 +126,7 @@ Next step (Section 3): <1 sentence>
 <Index sync status, only if interesting>
 
 To pick up:
-- Claude Code: /handoff:resume <path>
+- Claude Code: /handoff-resume <path>
 - Other agent: paste the path and say "read this and continue".
 ```
 
@@ -140,6 +140,6 @@ In all other cases, write immediately and report. Friction-free for the common c
 
 ## Edge cases
 
-- **Empty session** (no real work done): refuse with `"No substantial work detected in this session — handoff would be empty. To write one anyway: /handoff:write --force <mission>."` Honor `--force`.
+- **Empty session** (no real work done): refuse with `"No substantial work detected in this session — handoff would be empty. To write one anyway: /handoff-write --force <mission>."` Honor `--force`.
 - **Compaction happened mid-session:** the conversation may not contain full early context. Note this in Section 1: `"⚠️ Note: this session experienced a compaction. Earlier steps are only available as a summary."`
 - **User explicitly passes a secret in the last turn** (e.g., "the API key is sk-..."): redact in doc, but ALSO warn the user: `"Note: you shared a secret in this session. The doc is redacted, but check whether the secret should remain in your conversation history."`

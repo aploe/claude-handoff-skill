@@ -1,5 +1,5 @@
 ---
-name: list
+name: handoff-list
 description: List available handoff documents from the central index, filtered by project and status. Read-only — no side effects. Triggers on phrases like "list handoffs", "show open handoffs", "what handoffs do I have", "browse handoffs", "any pending handoffs".
 argument-hint: "[--project=current|all|<name>] [--status=open|resumed|done|archived|all] [--limit=N]"
 ---
@@ -11,7 +11,7 @@ Show available handoff docs filtered by project and status. Read-only — no wri
 ## Args
 
 ```
-/handoff:list [--project=current|all|<name>] [--status=open|resumed|done|archived|all] [--limit=N]
+/handoff-list [--project=current|all|<name>] [--status=open|resumed|done|archived|all] [--limit=N]
 ```
 
 Defaults: `--project=current`, `--status=open`, `--limit=20`. Multiple statuses comma-separated: `--status=open,resumed`.
@@ -63,15 +63,15 @@ Central overview of handoff docs across all projects. Managed by the `handoff` p
 
 **Status values:** `open` → `resumed` → `done` → `archived` (stages may be skipped).
 - `open` — newly written, not yet resumed.
-- `resumed` — picked up by `/handoff:resume`.
+- `resumed` — picked up by `/handoff-resume`.
 - `done` — mission completed and verified (with a 1-line verification note in parentheses).
-- `archived` — moved to the project's `archive/` subdir by `/handoff:archive`.
+- `archived` — moved to the project's `archive/` subdir by `/handoff-archive`.
 
 Status cell format: `<status> [@ YYYY-MM-DD HH:MM] [(annotation)]` — tools/filters match only the first token.
 
 **Maintenance:**
 - Written/updated exclusively by the skills.
-- Manual editing is allowed, but keep the table structure intact (or `/handoff:list` will break).
+- Manual editing is allowed, but keep the table structure intact (or `/handoff-list` will break).
 - Column count must stay constant (5).
 
 ---
@@ -86,13 +86,13 @@ Status cell format: `<status> [@ YYYY-MM-DD HH:MM] [(annotation)]` — tools/fil
 
 Append a single helpful tip after the table:
 
-- 0 results: `"Tip: try /handoff:list --status=all"`.
-- Open handoffs older than 7 days: `"Tip: <N> open handoffs are older than 7 days. /handoff:archive to clean up."`.
-- 5+ open in the current project: `"Tip: many open handoffs — close old ones with /handoff:resume <slug> then /handoff:archive --status=resumed."`.
+- 0 results: `"Tip: try /handoff-list --status=all"`.
+- Open handoffs older than 7 days: `"Tip: <N> open handoffs are older than 7 days. /handoff-archive to clean up."`.
+- 5+ open in the current project: `"Tip: many open handoffs — close old ones with /handoff-resume <slug> then /handoff-archive --status=resumed."`.
 
 ## Edge cases
 
-- **No INDEX, no `.handoffs/` dirs:** `"No handoffs found. Create one with /handoff:write."`
+- **No INDEX, no `.handoffs/` dirs:** `"No handoffs found. Create one with /handoff-write."`
 - **INDEX exists but malformed:** best-effort parse, warn `"INDEX partially unreadable — N entries skipped. Check manually: <path>."`
 - **Path in INDEX no longer exists:** mark the row with `[missing]` in the status column; don't filter it out.
 

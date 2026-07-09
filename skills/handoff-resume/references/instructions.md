@@ -6,14 +6,14 @@
 
 ### 1. Resolve the doc path
 
-Args: `/handoff:resume <path-or-slug-or-partial>`.
+Args: `/handoff-resume <path-or-slug-or-partial>`.
 
 Resolution priority:
 1. If the arg is an absolute path that exists → use directly.
 2. If the arg looks like a slug (`[a-z0-9-]+`) → search `<current-project>/.handoffs/*<slug>*.md`, then `<current-project>/.handoffs/archive/*<slug>*.md`.
 3. If still not found → grep the central INDEX file (`$HANDOFF_INDEX_PATH` or `~/.claude/handoffs/INDEX.md`) for slug matches; return absolute paths.
 4. If multiple matches → list them and ask the user to pick (numbered).
-5. If no matches → report `"No handoff found for '<arg>'. Available: /handoff:list"` and stop.
+5. If no matches → report `"No handoff found for '<arg>'. Available: /handoff-list"` and stop.
 
 If the arg is omitted entirely, auto-pick the **most recent open** handoff in the current project. Confirm before proceeding: `"Most recent open handoff in this project: <slug> (from YYYY-MM-DD HH:MM). Resume? (y/n)"`.
 
@@ -83,7 +83,7 @@ If the row is not in the INDEX (e.g., the doc was created manually or the INDEX 
 
 ### 6. Mark completion (end of session)
 
-When the mission described in the handoff is finished within the resumed session (next step executed, verified, nothing left open), offer to close it out: `"Handoff mission complete — set INDEX status to 'done'? (y/n)"`. On yes, set the status cell to `done @ YYYY-MM-DD HH:MM (<1-line verification note, e.g. 'impl + tests green'>)`. Never mark `done` without the user's confirmation, and only on verified completion — not on hope. Cleaning up `done` docs is `/handoff:archive`'s job, not resume's.
+When the mission described in the handoff is finished within the resumed session (next step executed, verified, nothing left open), offer to close it out: `"Handoff mission complete — set INDEX status to 'done'? (y/n)"`. On yes, set the status cell to `done @ YYYY-MM-DD HH:MM (<1-line verification note, e.g. 'impl + tests green'>)`. Never mark `done` without the user's confirmation, and only on verified completion — not on hope. Cleaning up `done` docs is `/handoff-archive`'s job, not resume's.
 
 ## Discrepancy handling
 

@@ -101,14 +101,14 @@ Note: the HTML comment after the metadata lines IS part of the written doc — w
 
 ## Slug generation rules
 
-When the user provides `/handoff:write <free text>`, derive the slug from that text:
+When the user provides `/handoff-write <free text>`, derive the slug from that text:
 - Lowercase, kebab-case
 - Strip stopwords (the/and/or/with/for/of/to and equivalent in user's language: der/die/das/und/oder/mit/für/le/la/les/et/de/du/à, etc.)
 - Max 5 tokens, max 40 chars
 - Strip non-`[a-z0-9-]` chars after kebab-conversion
 - Examples: `"Fix for PDF export"` → `pdf-export-fix`; `"Skill rewrite handoff"` → `skill-rewrite-handoff`
 
-When `/handoff:write` runs without args, derive the slug from the conversation's apparent mission. If ambiguous, prefix with `session-` and append the last 4 of unix timestamp: `session-9512`.
+When `/handoff-write` runs without args, derive the slug from the conversation's apparent mission. If ambiguous, prefix with `session-` and append the last 4 of unix timestamp: `session-9512`.
 
 ## Filename format
 

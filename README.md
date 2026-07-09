@@ -23,11 +23,11 @@ So you spend 20 minutes re-explaining. The fresh agent runs off in the wrong dir
 
 ## The Solution
 
-`/handoff:write` produces a structured, self-instructing document the next agent reads first. The document carries its own pickup protocol — even agents that have never heard of this plugin understand exactly what to do.
+`/handoff-write` produces a structured, self-instructing document the next agent reads first. The document carries its own pickup protocol — even agents that have never heard of this plugin understand exactly what to do.
 
 ```
 You (Claude Code, session ending):
-  /handoff:write
+  /handoff-write
 
   → Handoff written: /repo/.handoffs/2026-05-23-1530-auth-refactor.md
   → Depth: rich (47 turns, 6 changed files, 1 running process)
@@ -55,7 +55,7 @@ That's the experience. **One document, any agent, no re-explanation.**
 - 📍 **One concrete next step** — every handoff names ONE action with file path and line number. No vague "continue the refactor".
 - 💬 **Verbatim constraint quotes** — Section 4 preserves your exact words ("don't touch the legacy API"). The next agent can't paraphrase them into something else.
 - 📊 **Project + central index** — handoffs live next to the code (`<repo>/.handoffs/`), with a central `INDEX.md` for cross-project browsing.
-- 🔁 **Resume mode** — `/handoff:resume <path>` verifies env (branch, processes, dirty files) and presents status before any action.
+- 🔁 **Resume mode** — `/handoff-resume <path>` verifies env (branch, processes, dirty files) and presents status before any action.
 - 📋 **List & archive** — browse open handoffs, archive old resumed ones, all reversible.
 - 🌍 **Bootstrap stays English** — the agent-to-agent protocol is monolingual for maximum pickup reliability. Doc body follows your conversation language.
 
@@ -68,26 +68,26 @@ This plugin is distributed via the [**aploe-tools marketplace**](https://github.
 /plugin install handoff@aploe-tools
 ```
 
-After install, four skills become available under the `handoff` namespace: `/handoff:write`, `/handoff:resume`, `/handoff:list`, `/handoff:archive`.
+After install, four skills become available: `/handoff-write`, `/handoff-resume`, `/handoff-list`, `/handoff-archive`.
 
 ### Verify
 
 ```shell
-/handoff:list
+/handoff-list
 ```
 
 You should see the central INDEX (empty on first run) and a tip about creating your first handoff.
 
 ## Skills
 
-The plugin ships four skills under the `handoff` namespace. Each has its own description so Claude auto-invokes the right one from natural language (e.g., "save state for next session" → `write`; "load that handoff" → `resume`).
+The plugin ships four skills, all prefixed `handoff-`. Each has its own description so Claude auto-invokes the right one from natural language (e.g., "save state for next session" → `handoff-write`; "load that handoff" → `handoff-resume`).
 
 | Command | Purpose |
 |---------|---------|
-| `/handoff:write [mission text]` | **Write** a handoff document. Adaptive depth heuristics (`--depth=minimal|rich|exhaustive` to override). |
-| `/handoff:resume <path-or-slug>` | **Resume** a handoff: load it, verify env, present status, wait for user-go. |
-| `/handoff:list [--status=…] [--project=…]` | **List** available handoffs from the central index. |
-| `/handoff:archive [--older-than=30d] [--dry-run]` | **Archive** stale handoffs into a per-project `archive/` subdir. |
+| `/handoff-write [mission text]` | **Write** a handoff document. Adaptive depth heuristics (`--depth=minimal|rich|exhaustive` to override). |
+| `/handoff-resume <path-or-slug>` | **Resume** a handoff: load it, verify env, present status, wait for user-go. |
+| `/handoff-list [--status=…] [--project=…]` | **List** available handoffs from the central index. |
+| `/handoff-archive [--older-than=30d] [--dry-run]` | **Archive** stale handoffs into a per-project `archive/` subdir. |
 
 ## How It Works
 
@@ -130,7 +130,7 @@ The skill picks depth from signals: conversation length, number of files touched
 | `rich` | 1–8 | Most sessions. The default for non-trivial work. |
 | `exhaustive` | 1–9 + Gist | Long sessions, complex state, post-compaction. |
 
-Override: `/handoff:write --depth=exhaustive`.
+Override: `/handoff-write --depth=exhaustive`.
 
 ## Why agent-agnostic matters
 
@@ -161,8 +161,8 @@ Most users don't need to set anything.
 
 ## FAQ
 
-**Why the `handoff:` namespace prefix?**
-Claude Code plugin convention — `<plugin-name>:<skill-name>` prevents conflicts when multiple plugins share a skill name. The four sub-skills (`write`, `resume`, `list`, `archive`) all live under one namespace because they share workspace + index state.
+**Why the `handoff-` prefix in every skill name?**
+Some Claude Code surfaces (e.g. the VS Code extension's slash menu) display plugin skills by their bare skill name, without the `<plugin-name>:` namespace. A skill named `list` then shows up as an anonymous `/list`. Carrying the prefix in the name itself (`handoff-list`) keeps the commands recognizable everywhere, regardless of how the surface renders namespaces. The four sub-skills live in one plugin because they share workspace + index state.
 
 **Will the handoff file end up in my git repo?**
 Only if you commit `.handoffs/`. The plugin doesn't auto-touch `.gitignore` — it just emits a one-line tip on first creation. Common practice: gitignore `.handoffs/` for personal docs, commit them for team handoffs.

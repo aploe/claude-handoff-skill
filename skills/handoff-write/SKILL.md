@@ -1,5 +1,5 @@
 ---
-name: write
+name: handoff-write
 description: Write a self-instructing handoff document so work can be picked up seamlessly across sessions or by a different AI agent (Codex, Cursor, Gemini, GPT). Triggers on phrases like "handoff this", "save state for next session", "wrap this up for tomorrow", "I need to switch agents", "let me hand this over", or when conversation context grows large and continuation in a new session is likely.
 argument-hint: "[--depth=minimal|rich|exhaustive] [--force] | <short mission summary>"
 ---
@@ -27,7 +27,7 @@ Do not skip the read step. The dispatcher below is intentionally minimal — eve
 5. **No emojis in file content** beyond the template's ✅/🔄/⏸️ status markers.
 6. **Output language follows the user's conversation language** for the doc body and user-facing skill output. The bootstrap block stays English — it's the agent-to-agent protocol; keeping it monolingual maximizes pickup reliability across diverse LLMs.
 7. **Two storage locations are touched:** workspace `<project-root>/.handoffs/<file>.md` (the doc) and a central index file (`$HANDOFF_INDEX_PATH` or `~/.claude/handoffs/INDEX.md`). Both must stay in sync; if one write fails, surface the inconsistency to the user.
-8. **Mention the related sub-skills in the report**: `/handoff:resume <path>` for pickup, `/handoff:list` to browse, `/handoff:archive` to clean up.
+8. **Mention the related sub-skills in the report**: `/handoff-resume <path>` for pickup, `/handoff-list` to browse, `/handoff-archive` to clean up.
 
 ## Pre-flight confirmation gates
 
