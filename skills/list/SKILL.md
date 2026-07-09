@@ -22,7 +22,7 @@ Defaults: `--project=current`, `--status=open`, `--limit=20`. Multiple statuses 
 
 Two sources, in priority order:
 
-1. **Central INDEX** at `$HANDOFF_INDEX_PATH` or `~/.claude/handoffs/INDEX.md`. Parse the table. If the file is missing or empty, fall through to source 2.
+1. **Central INDEX** at `$HANDOFF_INDEX_PATH` or `~/.claude/handoffs/INDEX.md`. Parse the table. Rely on column ORDER (Date | Project | Slug | Status | Path), never on header text — an INDEX created by an older or localized variant may carry translated headers (e.g. Datum/Projekt/Pfad). If the file is missing or empty, fall through to source 2.
 2. **Filesystem scan** (fallback): for `--project=current`, walk `<project-root>/.handoffs/*.md`. For `--project=all`, you need the INDEX — emit `"--project=all requires INDEX.md (the only cross-project source)."` and abort if it's missing.
 
 Prefer the INDEX for speed and richer metadata. Use the FS scan only when the INDEX is unavailable.

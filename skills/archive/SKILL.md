@@ -22,7 +22,7 @@ The defaults match the most common housekeeping case: tidy up handoffs that have
 
 ### 1. Resolve candidates
 
-Read the INDEX (`$HANDOFF_INDEX_PATH` or `~/.claude/handoffs/INDEX.md`) or scan the FS as fallback. Apply all three filters: `--older-than` (against the `Date` column), `--status`, `--project`. Status matching compares ONLY the first token of the status cell — annotations like `resumed @ 2026-06-16 09:16` or `done @ ... (verified)` must never break parsing.
+Read the INDEX (`$HANDOFF_INDEX_PATH` or `~/.claude/handoffs/INDEX.md`) or scan the FS as fallback. Rely on column ORDER (Date | Project | Slug | Status | Path), never on header text — headers may be localized in a pre-existing INDEX. Apply all three filters: `--older-than` (against the first/date column), `--status`, `--project`. Status matching compares ONLY the first token of the status cell — annotations like `resumed @ 2026-06-16 09:16` or `done @ ... (verified)` must never break parsing.
 
 `--older-than` formats: `Nd` (days), `Nw` (weeks), `Nm` (months, treated as 30d). Default `30d`.
 

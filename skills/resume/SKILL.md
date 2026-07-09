@@ -1,6 +1,6 @@
 ---
 name: resume
-description: Resume work from a previously-written handoff document. Loads the doc, verifies env (git branch, processes, dirty files), reads referenced artifacts, then presents status and waits for user confirmation before any action. Triggers on phrases like "resume from handoff", "pick up where we left off", "load that handoff", "continue the handoff", or when the user pastes a path that looks like a handoff doc.
+description: Resume work from a previously-written handoff document. Triggers on phrases like "resume from handoff", "pick up where we left off", "load that handoff", "continue the handoff", or when the user pastes a path that looks like a handoff doc.
 argument-hint: "<path-or-slug-or-partial>"
 ---
 
