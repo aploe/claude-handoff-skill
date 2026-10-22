@@ -11,7 +11,7 @@ Move stale handoff docs into per-project `archive/` subdirs and update INDEX sta
 ## Args
 
 ```
-/handoff-archive [--older-than=30d] [--status=done|resumed|open|all] [--project=current|all] [--dry-run]
+/handoff:handoff-archive [--older-than=30d] [--status=done|resumed|open|all] [--project=current|all] [--dry-run]
 ```
 
 Defaults: `--older-than=30d`, `--status=done,resumed`, `--project=current`, `--dry-run=false`. Multiple statuses comma-separated.

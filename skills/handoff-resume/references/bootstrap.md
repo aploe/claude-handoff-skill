@@ -14,7 +14,7 @@ Every valid handoff doc begins with the HTML comment marker `<!-- HANDOFF-DOC v1
 
 After the 5 steps, two paragraphs explain skill-aware vs. agnostic pickup:
 
-- "If you are Claude Code with the `handoff` plugin": run `/handoff-resume <path-to-this-doc>`.
+- "If you are Claude Code with the `handoff` plugin": run `/handoff:handoff-resume <path-to-this-doc>`.
 - "If you are a different agent": use the 5 steps as the immediate TODO list.
 
 The block ends with `---` (the horizontal-rule separator), after which the doc heading begins.

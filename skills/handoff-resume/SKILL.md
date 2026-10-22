@@ -35,6 +35,6 @@ Before any action, **read `references/instructions.md`**. It contains:
 
 ## Related sub-skills
 
-- `/handoff-write` to create a new handoff.
-- `/handoff-list` to find available handoffs if the arg is ambiguous.
-- `/handoff-archive` to clean up stale ones after resume.
+- `/handoff:handoff-write` to create a new handoff.
+- `/handoff:handoff-list` to find available handoffs if the arg is ambiguous.
+- `/handoff:handoff-archive` to clean up stale ones after resume.
