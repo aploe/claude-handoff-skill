@@ -49,7 +49,7 @@ Would archive (dry-run, no changes made):
 
 For each candidate:
 1. `mv <source> <target>` via the Bash tool (real `mv`, not Write+Delete — preserves mtime).
-2. Update the INDEX row: status cell → `archived @ YYYY-MM-DD HH:MM` (timestamp via `date '+%Y-%m-%d %H:%M'`), preserving prior status info as an annotation, e.g. `archived @ 2026-06-07 17:31 (done 2026-06-07)`. Also update the link in the path cell to the new `archive/` location.
+2. Update the INDEX row: status cell → `archived @ YYYY-MM-DD HH:MM` (timestamp: run `date '+%Y-%m-%d %H:%M'` as its own command and paste the printed value literally into the edit (no inline command substitution)), preserving prior status info as an annotation, e.g. `archived @ 2026-06-07 17:31 (done 2026-06-07)`. Also update the link in the path cell to the new `archive/` location.
 
 If `mv` fails for one file, continue with the rest, collect errors, report all at the end.
 
@@ -81,5 +81,5 @@ Not a separate sub-skill (rare operation). Documented in the report output: the 
 ## Universal rules (apply to this skill)
 
 - Paths absolute in output.
-- Timestamps local time, `YYYY-MM-DD HH:MM` — obtain via `date '+%Y-%m-%d %H:%M'`, never estimate.
+- Timestamps local time, `YYYY-MM-DD HH:MM`: run `date '+%Y-%m-%d %H:%M'` as its own command and paste the printed value literally into the edit (no inline command substitution); never estimate.
 - Output language follows user's conversation language.

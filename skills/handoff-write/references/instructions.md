@@ -39,7 +39,7 @@ if user_override:                             depth = user_override   # last wor
 
 ### 3. Generate slug and filename
 
-Per `references/template.md` → "Slug generation rules". Filename: `YYYY-MM-DD-HHMM-<slug>.md` in local time — get the timestamp via `date '+%Y-%m-%d-%H%M'`, never estimate it.
+Per `references/template.md` → "Slug generation rules". Filename: `YYYY-MM-DD-HHMM-<slug>.md` in local time — get the timestamp by running `date '+%Y-%m-%d-%H%M'` as its own command and pasting the printed value literally; never estimate it.
 
 ### 4. Read memory (read-only, optional)
 
@@ -75,7 +75,7 @@ Section authoring rules:
 - **Section 3 (Next Step):** EXACTLY ONE action. If you cannot compress to one, you misunderstand the state — re-derive. The next step must include file path, line if relevant, command if relevant.
 - **Section 4 (Constraints):** verbatim user quotes only. If you need to paraphrase, you are making it up.
 - **Section 5 (Files):** prefer tool-use tracking. Show `git status` data only if it adds info (e.g., uncommitted vs committed marker).
-- **Section 6 (Env):** absolute working directory. Skip lines that don't apply (no branch line if not git).
+- **Section 6 (Env):** absolute working directory. Skip lines that don't apply (no branch line if not git). List under `Skills / Tools to load` every project skill or toolbox this session used for the kind of work the next step does — a literal command in Section 3 tempts the receiver to skip the toolbox and its conventions.
 - **Section 7 (Pitfalls):** only what was genuinely fought through this session. Don't pad.
 - **Section 8 (References):** absolute paths or full URLs. No bare `#123` without context.
 - **Section 9 (Open Questions):** only at exhaustive depth. If nothing genuinely open, write `"(nothing in this session)"` and keep the section.

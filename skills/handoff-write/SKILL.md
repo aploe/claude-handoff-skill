@@ -21,7 +21,7 @@ Do not skip the read step. The dispatcher below is intentionally minimal — eve
 ## Universal rules
 
 1. **Paths use absolute form** in INDEX and user-facing output. Relative paths only inside the workspace `.handoffs/` directory.
-2. **Timestamps are local time in `YYYY-MM-DD HH:MM` format**, no timezone suffix. ALWAYS obtain the current time by running `date '+%Y-%m-%d %H:%M'` — never estimate it from conversation context.
+2. **Timestamps are local time in `YYYY-MM-DD HH:MM` format**, no timezone suffix. ALWAYS obtain the current time: run `date '+%Y-%m-%d %H:%M'` as its own command and paste the printed value literally into the edit (no inline command substitution). Never estimate it from conversation context.
 3. **Redact secrets aggressively** — API keys, tokens, passwords, bearer headers, `.env` values, internal IPs, third-party emails/PII. Replace with `<REDACTED:<reason>>`. Never let a secret reach the doc, even if the user pasted it earlier in the conversation.
 4. **Don't duplicate content already in a Plan, PRD, ADR, Issue, commit, or diff.** Reference by path/URL/SHA. The one exception is verbatim user-quote constraints in Section 4 — those are duplicated on purpose because the receiver needs them inline.
 5. **No emojis in file content** beyond the template's ✅/🔄/⏸️ status markers.

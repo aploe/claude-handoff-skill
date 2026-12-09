@@ -73,6 +73,7 @@ Constraint: <what this means for the receiver — what they MUST/MUST NOT do>
 - **Dirty Files:** <count + 3 most important paths>  (or "Modified this session: N files" if not git)
 - **Running Processes:** <e.g., "port-forward on :8080 (PID 12345)" — only genuinely relevant ones>
 - **Test Setup:** <e.g., "local docker compose stack on :3000">
+- **Skills / Tools to load:** <project skills, toolboxes or wrapper scripts the next step relies on, e.g. "project skill `site-ops` (WP-CLI wrapper, probe conventions)"; omit if none>
 - **Notable Environment Vars:** <only if non-default and relevant to next step; REDACT secrets>
 
 ## 7. Pitfalls & Learnings

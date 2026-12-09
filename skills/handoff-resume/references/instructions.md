@@ -35,6 +35,7 @@ Run the protocol literally:
    - If `Git Branch:` is set → run `git rev-parse --abbrev-ref HEAD`. Compare. On mismatch: collect, don't switch yet.
    - If `Working Directory:` is set → check `pwd`. On mismatch: collect.
    - If `Running Processes:` listed → for each, try to verify (`pgrep -f "..."`, `lsof -i :<port>`). Collect missing ones.
+   - If `Skills / Tools to load:` listed → load each skill now (before step 3) and follow its conventions for the rest of the session; collect any that are missing.
    - If `Dirty Files:` count given → run `git status --short | wc -l`. Compare. Small differences are OK; flag only on large deltas.
 3. **Read referenced artifacts** (Section 8):
    - For each path that exists locally → Read it.
@@ -63,6 +64,7 @@ Created: YYYY-MM-DD HH:MM · Status: <open|resumed|...>
   - Branch: ok / mismatch (doc: <X>, current: <Y>)
   - Working Dir: ok / mismatch (...)
   - Processes: <ok-list> / missing: <list>
+  - Skills: loaded <list> / missing: <list>
   - <other checks>
 
 📚 Constraints (Section 4): <count> active, <N> of them from user quotes this session.
@@ -77,7 +79,7 @@ Should I begin with the next step? (yes/no/details)
 ### 5. Mark index status
 
 After the user confirms `yes` (not before — they might cancel), update the row in the INDEX:
-- Set the status cell to `resumed @ YYYY-MM-DD HH:MM` (timestamp via `date '+%Y-%m-%d %H:%M'`), preserving any existing annotation.
+- Set the status cell to `resumed @ YYYY-MM-DD HH:MM` (timestamp: run `date '+%Y-%m-%d %H:%M'` as its own command and paste the printed value literally into the edit (no inline command substitution); the same applies to `done @` below), preserving any existing annotation.
 
 If the row is not in the INDEX (e.g., the doc was created manually or the INDEX was deleted), don't error — just note in user output: `"Note: no INDEX entry found for this handoff."`
 
